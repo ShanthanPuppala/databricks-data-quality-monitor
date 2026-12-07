@@ -58,11 +58,14 @@ Every check follows the same pattern:
 3. Connect to Serverless compute and run all cells.
 
 ## Roadmap
-- [x] Four SQL checks with pass/fail results
-- [ ] Duplicate-record and data-freshness checks
-- [ ] Store every run's results in a Delta table
-- [ ] Rewrite a check in PySpark
-- [ ] Schedule as a Databricks job with email alerts on failure
+## Roadmap
+- [x] Day 1: 4 SQL checks (negative fare, missing values, zero distance, dropoff before pickup)
+- [x] Day 2: duplicate trips check (subquery pattern)
+- [ ] Freshness / latency check (date functions)
+- [ ] All checks combined into one results table (UNION ALL)
+- [ ] PySpark: write results to a Delta table with run_time, total_rows, failed_pct
+- [ ] Per-check thresholds and severity
+- [ ] Scheduled Databricks Job + email alert when a high-severity check fails
 
 ## Tech
 Databricks · SQL · (PySpark and job scheduling coming next)
